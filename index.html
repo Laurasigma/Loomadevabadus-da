@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jellycat Shop & Quiz - Cute Cart</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="quiz-wrapper">
+            <!-- Welcome Screen -->
+            <div id="welcome-screen" class="screen active">
+                <div class="welcome-content">
+                    <h1>🎀 Which Jellycat Are You? 🎀</h1>
+                    <p>Discover your inner Jellycat personality or shop real Jellycats.</p>
+                    <p class="subtitle">Answer fun questions or browse the shop with cart, total sum and delivery time.</p>
+                    <div class="welcome-actions">
+                        <button class="btn btn-primary" onclick="startQuiz()">Start Quiz</button>
+                        <button class="btn btn-secondary" onclick="openShop()">Open Shop</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Screen -->
+            <div id="quiz-screen" class="screen">
+                <div class="quiz-header">
+                    <div class="progress-bar">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+                    <p class="question-counter">Question <span id="current-question">1</span> of <span id="total-questions">10</span></p>
+                </div>
+
+                <div class="quiz-content">
+                    <h2 id="question-text" class="question"></h2>
+                    <div id="options-container" class="options-container"></div>
+                </div>
+            </div>
+
+            <!-- Results Screen -->
+            <div id="results-screen" class="screen">
+                <div class="results-content">
+                    <h1>You Are... 🎀</h1>
+                    <div id="result-character" class="character-result">
+                        <div class="character-emoji" id="character-emoji"></div>
+                        <h2 id="character-name"></h2>
+                        <img id="character-image" class="character-image" alt="Your Jellycat" src="">
+                        <p id="character-description" class="character-description"></p>
+                    </div>
+                    <div class="welcome-actions">
+                        <button class="btn btn-primary" onclick="restartQuiz()">Take Quiz Again</button>
+                        <button class="btn btn-secondary" onclick="openShop()">Go to Shop</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Shop Screen -->
+            <div id="shop-screen" class="screen">
+                <div class="shop-content">
+                    <div class="shop-header">
+                        <h1>Jellycat Shop 🛍️</h1>
+                        <p>Real Jellycats only. Add to cart, see total and delivery time.</p>
+                    </div>
+                    <div class="shop-layout">
+                        <div id="products-list" class="products-list"></div>
+                        <aside class="cart-panel">
+                            <h2>Your Cart</h2>
+                            <div id="cart-items" class="cart-items"></div>
+                            <div class="cart-summary">
+                                <p>Total items: <span id="cart-count">0</span></p>
+                                <p>Subtotal: <strong id="cart-total">€0.00</strong></p>
+                                <p>Delivery: <strong id="delivery-estimate">2 days</strong></p>
+                            </div>
+                            <div class="payment-card">
+                                <h3>Payment</h3>
+                                <input id="card-name" type="text" placeholder="Cardholder name">
+                                <input id="card-number" type="text" placeholder="Card number">
+                                <div class="payment-row">
+                                    <input id="card-expiry" type="text" placeholder="MM/YY">
+                                    <input id="card-cvc" type="text" placeholder="CVC">
+                                </div>
+                                <button class="btn btn-primary" onclick="checkoutCart()">Checkout</button>
+                            </div>
+                            <button class="btn btn-secondary" onclick="showScreen('welcome-screen')">Back to Start</button>
+                        </aside>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
